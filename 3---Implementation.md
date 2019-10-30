@@ -4,7 +4,7 @@ The Rootstrap Styles module provides a few action hooks that can be used in your
 
 This action makes the Styles object available for adding styles. 
 
-"rootstrap/styles/{$handle}" where $handle is the corresponding stylesheet handle passed into Rootstrap\Styles\Manager.
+**hook:** "rootstrap/styles/{$handle}" where $handle is the corresponding stylesheet handle passed into Rootstrap\Styles\Manager.
 
 For example:
 
@@ -32,7 +32,7 @@ add_action("rootstrap/styles/my-styles-handle", function($styles){
 
 This hook will refresh the associated stylesheet's inline styles in the Customize Preview when changes are made in the Customizer controls. Just add any controls you wish to trigger a styles refresh to the array available in the filter. No need to control the Customize Preview styles with additional javascript!!!
 
-"rootstrap/styles/{$handle}/previewRefresh" where $handle is the corresponding stylesheet handle passed into Rootstrap\Styles\Manager.
+**hook:** "rootstrap/styles/{$handle}/previewRefresh" where $handle is the corresponding stylesheet handle passed into Rootstrap\Styles\Manager.
 
 For example:
 
