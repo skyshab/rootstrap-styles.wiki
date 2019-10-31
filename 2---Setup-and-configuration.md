@@ -30,8 +30,10 @@ class RootstrapProvider extends ServiceProvider {
         /**
          * Rootstrap Core
          */
-        $this->app->singleton( 'rootstrap', Rootstrap::class );
-
+        $this->app->singleton( 'rootstrap', 
+            new Rootstrap() 
+        );
+ 
         /**
          * Devices Manager
          */
