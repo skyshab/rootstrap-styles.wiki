@@ -9,7 +9,7 @@ This action makes the Styles object available for adding styles.
 For example:
 
 ```
-add_action("rootstrap/styles/my-styles-handle", function($styles){
+add_action("rootstrap/styles/my-theme-styles-handle", function($styles){
 
     // Add a custom property
     $styles->customProperty([
@@ -37,7 +37,7 @@ This hook will refresh the associated stylesheet's inline styles in the Customiz
 For example:
 
 ```
-add_filter("rootstrap/styles/my-styles-handle/previewRefresh", function($controls){
+add_filter("rootstrap/styles/my-theme-styles-handle/previewRefresh", function($controls){
 
     $controls[] = "my-customizer-control";
     $controls[] = "my-customizer-color-control";
