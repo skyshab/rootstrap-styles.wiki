@@ -6,12 +6,9 @@ Example Provider:
 <?php
 use Hybrid\Tools\ServiceProvider;
 use Rootstrap\Rootstrap;
-use Rootstrap\Devices\Devices as RootstrapDevices;
-use Rootstrap\Devices\Manager as RootstrapDevicesManager;
-use Rootstrap\Screens\Screens as RootstrapScreens;
-use Rootstrap\Screens\Manager as RootstrapScreensManager;
-use Rootstrap\Styles\Styles   as RootstrapStyles;
-use Rootstrap\Styles\Manager  as RootstrapStylesManager;
+use Rootstrap\Devices\Manager as RootstrapDevices;
+use Rootstrap\Screens\Manager as RootstrapScreens;
+use Rootstrap\Styles\Manager  as RootstrapStyles;
 
 /**
  * Rootstrap service provider.
@@ -39,19 +36,14 @@ class RootstrapProvider extends ServiceProvider {
          * Devices Manager
          */
         $this->app->singleton( 'rootstrap/devices',
-            new RootstrapDevicesManager(
-                // devices instance
-                new RootstrapDevices()
-            )
+            new RootstrapDevices()
         );  
  
         /**
          * Screens Manager
          */
         $this->app->singleton( 'rootstrap/screens',
-            new RootstrapScreensManager(
-                // Screens instance
-                new RootstrapScreens(),
+            new RootstrapScreens(
                 // Devices collection
                 $this->app->resolve('rootstrap/devices')->collection()
             )
@@ -61,14 +53,11 @@ class RootstrapProvider extends ServiceProvider {
          * Rootstrap Styles Manager
          */
         $this->app->singleton( 'rootstrap/styles',
-            new RootstrapStylesManager(
+            new RootstrapStyles(
                 // Stylesheet handle
                 'my-theme-styles-handle',
-                // Styles instance
-                new RootstrapStyles(
-                    // Screens Collection
-                    $this->app->resolve('rootstrap/screens')->collection()
-                )
+                // Screens Collection
+                $this->app->resolve('rootstrap/screens')->collection()
             )
         ); 
     }
@@ -93,9 +82,8 @@ class RootstrapProvider extends ServiceProvider {
 The Rootstrap\Styles\Manager class accepts two arguments upon instantiation:
 
 1) The handle for the stylesheet that inline styles will be added to. 
-2) A Styles Collection to add the styles to. 
-
-The Rootstrap\Styles class accepts a Collection of Screens upon instantiation. This Collection defines the responsive breakpoints used when adding styles. 
+2) A Screens Collection to use for the styles.
+ 
 
 
 
