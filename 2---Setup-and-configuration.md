@@ -50,7 +50,7 @@ class RootstrapProvider extends ServiceProvider {
         );    
 
         /**
-         * Rootstrap Styles Manager
+         * Styles Manager
          */
         $this->app->singleton( 'rootstrap/styles',
             new RootstrapStyles(
