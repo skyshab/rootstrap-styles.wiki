@@ -1,0 +1,1 @@
+Rootstrap is a collection of modules for use in a project using the Hybrid Core library. Rootstrap Styles is a module for managing a project's styles for both in the Customize Preview and on the front end.
